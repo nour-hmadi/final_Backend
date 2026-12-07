@@ -13,6 +13,7 @@ import sanitize from "./middlewares/sanitizeMiddleware.js";
 import activityRouter from "./routes/activityRoute.js";
 import contentRouter from "./routes/contentRoute.js";
 import { messageRouter, subscriberRouter } from "./routes/messageRoute.js";
+import profileRouter from "./routes/profileRoute.js";
 
 
 
@@ -76,6 +77,7 @@ app.use("/api/activity", activityRouter);
 app.use("/api/content", contentRouter);
 app.use("/api/messages", messageRouter);
 app.use("/api/subscribers", subscriberRouter);
+app.use("/api/profiles", profileRouter);
 
 
 

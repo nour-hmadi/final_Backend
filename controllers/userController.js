@@ -6,6 +6,7 @@ import user from "../models/userModel.js";
 import Post from "../models/postModel.js";
 import Comment from "../models/commentModel.js";
 import { uploadFile, deleteFile, discardUploads } from "../utils/files.js";
+import checkWebsite, { WEBSITE_ERROR } from "../utils/website.js";
 
 // A picture made from the initials, for accounts created without a photo
 const avatarFor = (name) => ({
@@ -173,6 +174,15 @@ const editUser = asyncHandler(async (req, res) => {
   if (phone_number) userToUpdate.phone_number = phone_number;
   if (description !== undefined) userToUpdate.description = description;
   if (title !== undefined) userToUpdate.title = title;
+  if (req.body.website !== undefined) {
+    const website = checkWebsite(req.body.website);
+    if (website === null) {
+      discardUploads(req);
+      res.status(400);
+      throw new Error(WEBSITE_ERROR);
+    }
+    userToUpdate.website = website;
+  }
   if (isActive !== undefined) userToUpdate.isActive = isActive === true || isActive === "true";
   if (password) userToUpdate.password = await bcrypt.hash(password, 10);
   if (req.file) {
@@ -204,12 +214,18 @@ const createStaff = asyncHandler(async (req, res) => {
     res.status(400);
     throw new Error("A user with this email already exists");
   }
+  const website = checkWebsite(req.body.website);
+  if (website === null) {
+    discardUploads(req);
+    res.status(400);
+    throw new Error(WEBSITE_ERROR);
+  }
   const image = req.file ? await uploadFile(req.file, "mathdep/users") : avatarFor(`${first_name} ${last_name}`);
   let file_number;
   do file_number = crypto.randomInt(100000, 1000000);
   while (await user.exists({ file_number }));
   const teacher = await user.create({
-    first_name, last_name, email, title, description, image,
+    first_name, last_name, email, title, description, image, website,
     password: await bcrypt.hash(crypto.randomBytes(18).toString("base64url"), 10),
     isTeacher: true, isAdmin: false, isActive: true, phone_number: 0, file_number,
   });

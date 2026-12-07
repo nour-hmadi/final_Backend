@@ -49,6 +49,9 @@ const userSchema = new Schema(
     title: {
       type: String,
     },
+    website: {   // a teacher's own page, shown on their profile
+      type: String,
+    },
 
     image: {
       public_id: {
