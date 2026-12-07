@@ -1,5 +1,7 @@
 # Department of Mathematics: API
 
+[![Tests](https://github.com/nour-hmadi/final_Backend/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/nour-hmadi/final_Backend/actions/workflows/tests.yml)
+
 The REST API behind the Department of Mathematics website: a full-stack portfolio project with a public site, a Math Community, profiles and an admin dashboard.
 
 - **Live site:** https://mathdep-portal.netlify.app
