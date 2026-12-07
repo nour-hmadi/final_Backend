@@ -21,6 +21,7 @@ const researchSchema = mongoose.Schema(
       required: true,
     },
     authors: { type: String },                       // e.g. "Dr. Maya Haddad and Dr. Karim Saad"
+    body: { type: String, default: "" },             // the full article; "description" is the short summary on the cards
     pdf: {                                           // optional: the full paper
       public_id: { type: String },
       url: { type: String },

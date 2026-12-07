@@ -29,13 +29,13 @@ const getById = asyncHandler(async (req, res) => {
 
 // POST /api/research (admin): title, description, authors, a picture, and maybe a PDF
 const create = asyncHandler(async (req, res) => {
-  const { title, description, authors } = req.body;
+  const { title, description, authors, body } = req.body;
   if (!title || !description || !fileOf(req, "image")) {
     discardUploads(req);
     res.status(400);
     throw new Error("Please add a title, a text and a picture");
   }
-  const post = new Research({ title, description, authors, image: await uploadFile(fileOf(req, "image"), FOLDER) });
+  const post = new Research({ title, description, authors, body, image: await uploadFile(fileOf(req, "image"), FOLDER) });
   if (fileOf(req, "pdf")) post.pdf = await uploadFile(fileOf(req, "pdf"), FOLDER);
   res.status(201).json({ message: "Research post added", data: await post.save() });
 });
@@ -48,7 +48,7 @@ const update = asyncHandler(async (req, res) => {
     res.status(404);
     throw new Error("Research post not found");
   }
-  ["title", "description", "authors"].forEach((key) => {
+  ["title", "description", "authors", "body"].forEach((key) => {
     if (req.body[key] !== undefined) post[key] = req.body[key];
   });
   if (req.body.hidden !== undefined) post.hidden = req.body.hidden === true || req.body.hidden === "true";
